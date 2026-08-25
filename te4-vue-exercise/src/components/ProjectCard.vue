@@ -92,9 +92,7 @@ const statusLabels: Record<ProjectStatus, string> = {
 </template>
 
 <style scoped>
-/* =========================================
-   CARD
-========================================= */
+
 
 .project-card {
   position: relative;
@@ -123,7 +121,7 @@ const statusLabels: Record<ProjectStatus, string> = {
     border-color 0.25s ease;
 }
 
-/* gradient line */
+
 
 .project-card::before {
   content: "";
@@ -162,9 +160,7 @@ const statusLabels: Record<ProjectStatus, string> = {
   transform: scaleX(1);
 }
 
-/* =========================================
-   TOP
-========================================= */
+
 
 .card-top {
   display: flex;
@@ -208,9 +204,6 @@ const statusLabels: Record<ProjectStatus, string> = {
     0 8px 20px rgba(99, 102, 241, 0.12);
 }
 
-/* =========================================
-   STATUS BADGE
-========================================= */
 
 .status {
   display: inline-flex;
@@ -251,9 +244,7 @@ const statusLabels: Record<ProjectStatus, string> = {
   background: #dcfce7;
 }
 
-/* =========================================
-   CONTENT
-========================================= */
+
 
 .card-content {
   flex: 1;
@@ -294,9 +285,6 @@ h2 {
 
 }
 
-/* =========================================
-   STATUS CONTROL
-========================================= */
 
 .status-control {
   margin-top: 25px;
@@ -373,10 +361,6 @@ select:focus-visible {
   font-size: 1.15rem;
 }
 
-/* =========================================
-   FOOTER
-========================================= */
-
 .card-footer {
   display: flex;
   align-items: center;
@@ -405,9 +389,6 @@ select:focus-visible {
   font-weight: 600;
 }
 
-/* =========================================
-   DELETE BUTTON
-========================================= */
 
 .delete-button {
   display: inline-flex;
@@ -482,18 +463,14 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-/* =========================================
-   FOCUS
-========================================= */
+
 
 .project-card:focus-within {
   outline: 3px solid rgba(99, 102, 241, 0.2);
   outline-offset: 3px;
 }
 
-/* =========================================
-   DARK MODE
-========================================= */
+
 
 @media (prefers-color-scheme: dark) {
   .project-card {
@@ -598,9 +575,7 @@ select:focus-visible {
   }
 }
 
-/* =========================================
-   MOBILE
-========================================= */
+
 
 @media (max-width: 600px) {
   .project-card {

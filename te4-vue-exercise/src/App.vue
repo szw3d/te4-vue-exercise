@@ -65,7 +65,7 @@ watch(
 <template>
   <main class="page">
     <div class="content">
-      <!-- HEADER -->
+
       <header class="page-header">
         <div>
           <span class="eyebrow">PROJECT MANAGER</span>
@@ -82,7 +82,7 @@ watch(
         </div>
       </header>
 
-      <!-- FORM -->
+
       <section class="form-section">
         <div class="section-label">
           <div class="label-icon">＋</div>
@@ -95,7 +95,7 @@ watch(
         <ProjectForm @submit="addProject" />
       </section>
 
-      <!-- FILTER -->
+
       <section class="toolbar">
         <div class="toolbar-title">
           <span class="dot"></span>
@@ -106,13 +106,11 @@ watch(
         <ProjectFilter v-model="selectedFilter" />
       </section>
 
-      <!-- SUMMARY -->
       <ProjectSummary
         :total="projects.length"
         :completed="completedCount"
       />
 
-      <!-- EMPTY STATE -->
       <div
         v-if="filteredProjects.length === 0"
         class="empty-state"
@@ -134,7 +132,6 @@ watch(
         </button>
       </div>
 
-      <!-- PROJECTS -->
       <section
         v-else
         class="project-grid"
@@ -153,9 +150,6 @@ watch(
 </template>
 
 <style scoped>
-/* =========================================
-   GLOBAL
-========================================= */
 
 :global(*) {
   box-sizing: border-box;
@@ -201,10 +195,6 @@ watch(
   font: inherit;
 }
 
-/* =========================================
-   PAGE
-========================================= */
-
 .page {
   min-height: 100vh;
   padding: 0 24px 80px;
@@ -216,9 +206,6 @@ watch(
   margin: 0 auto;
 }
 
-/* =========================================
-   HEADER
-========================================= */
 
 .page-header {
   position: relative;
@@ -280,8 +267,6 @@ h1 {
   font-size: 1rem;
   line-height: 1.7;
 }
-
-/* decorative circles */
 
 .header-decoration {
   position: relative;
@@ -350,9 +335,6 @@ h1 {
   background: #a78bfa;
 }
 
-/* =========================================
-   FORM SECTION
-========================================= */
 
 .form-section {
   margin-bottom: 30px;
@@ -408,9 +390,6 @@ h1 {
   font-size: 0.78rem;
 }
 
-/* =========================================
-   PROJECT FORM
-========================================= */
 
 :deep(.project-form) {
   width: 100%;
@@ -510,11 +489,6 @@ h1 {
 }
 
 
-
-/* =========================================
-   TOOLBAR
-========================================= */
-
 .toolbar {
   min-height: 62px;
 
@@ -564,9 +538,6 @@ h1 {
   font-weight: 800;
 }
 
-/* =========================================
-   FILTER
-========================================= */
 
 :deep(.project-filter) {
   width: auto;
@@ -592,9 +563,6 @@ h1 {
   background: #ffffff;
 }
 
-/* =========================================
-   SUMMARY
-========================================= */
 
 :deep(.project-summary) {
   width: 100%;
@@ -636,9 +604,6 @@ h1 {
     0 22px 50px rgba(79, 70, 229, 0.26);
 }
 
-/* =========================================
-   PROJECT GRID
-========================================= */
 
 .project-grid {
   width: 100%;
@@ -653,9 +618,6 @@ h1 {
   padding: 0 0 30px;
 }
 
-/* =========================================
-   PROJECT CARD
-========================================= */
 
 :deep(.project-card) {
   position: relative;
@@ -720,9 +682,6 @@ h1 {
   opacity: 1;
 }
 
-/* =========================================
-   EMPTY STATE
-========================================= */
 
 .empty-state {
   width: 100%;
@@ -794,9 +753,7 @@ h1 {
   cursor: pointer;
 }
 
-/* =========================================
-   DARK MODE
-========================================= */
+
 
 @media (prefers-color-scheme: dark) {
   :global(body) {
@@ -891,9 +848,6 @@ h1 {
   }
 }
 
-/* =========================================
-   TABLET
-========================================= */
 
 @media (max-width: 950px) {
   .project-grid {
@@ -907,9 +861,6 @@ h1 {
   }
 }
 
-/* =========================================
-   MOBILE
-========================================= */
 
 @media (max-width: 700px) {
   .page {
