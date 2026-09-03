@@ -1,20 +1,27 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import type { NewProject, Project, ProjectStatus } from './types/Project'
 import ProjectForm from './components/ProjectForm.vue'
 import ProjectCard from './components/ProjectCard.vue'
 import ProjectFilter from './components/ProjectFilter.vue'
 import ProjectSummary from './components/ProjectSummary.vue'
-import { loadProjects, saveProjects } from './services/projectStorage.ts'
+import {
+  createProject,
+  deleteProject,
+  getProjects,
+  updateProjectStatus,
+} from './services/projectApi.ts'
 
 type FilterValue = 'all' | ProjectStatus
 type ThemeMode = 'light' | 'dark'
 type BackgroundMode = 'clean' | 'aurora' | 'sunset'
 
-const projects = ref<Project[]>(loadProjects())
+const projects = ref<Project[]>([])
 const selectedFilter = ref<FilterValue>('all')
 const themeMode = ref<ThemeMode>('light')
 const backgroundMode = ref<BackgroundMode>('aurora')
+const isLoading = ref(true)
+const errorMessage = ref('')
 const backgroundOptions: { value: BackgroundMode; label: string }[] = [
   { value: 'clean', label: 'Clean' },
   { value: 'aurora', label: 'Aurora' },
@@ -59,33 +66,64 @@ const completedCount = computed(() => {
   return projects.value.filter(project => project.status === 'done').length
 })
 
-function addProject(input: NewProject): void {
-  const project: Project = {
-    id: crypto.randomUUID(),
-    ...input,
-    createdAt: new Date().toISOString(),
-  }
+async function loadProjectList(): Promise<void> {
+  isLoading.value = true
+  errorMessage.value = ''
 
-  projects.value.push(project)
+  try {
+    projects.value = await getProjects()
+  } catch (error) {
+    errorMessage.value = error instanceof Error ? error.message : 'Nie udalo sie pobrac projektow.'
+  } finally {
+    isLoading.value = false
+  }
 }
 
-function removeProject(id: string): void {
+async function addProject(input: NewProject): Promise<void> {
+  errorMessage.value = ''
+
+  try {
+    const project = await createProject(input)
+    projects.value = [project, ...projects.value]
+  } catch (error) {
+    errorMessage.value = error instanceof Error ? error.message : 'Nie udalo sie dodac projektu.'
+  }
+}
+
+async function removeProject(id: string): Promise<void> {
   const confirmed = window.confirm('Czy na pewno usunac projekt?')
   if (!confirmed) return
 
-  projects.value = projects.value.filter(project => project.id !== id)
+  errorMessage.value = ''
+
+  try {
+    await deleteProject(id)
+    projects.value = projects.value.filter(project => project.id !== id)
+  } catch (error) {
+    errorMessage.value = error instanceof Error ? error.message : 'Nie udalo sie usunac projektu.'
+  }
 }
 
-function updateStatus(id: string, status: ProjectStatus): void {
+async function updateStatus(id: string, status: ProjectStatus): Promise<void> {
+  const previousProjects = [...projects.value]
   const project = projects.value.find(project => project.id === id)
-  if (project) project.status = status
+  if (!project) return
+
+  project.status = status
+  errorMessage.value = ''
+
+  try {
+    const updatedProject = await updateProjectStatus(id, status)
+    projects.value = projects.value.map(project =>
+      project.id === id ? updatedProject : project,
+    )
+  } catch (error) {
+    projects.value = previousProjects
+    errorMessage.value = error instanceof Error ? error.message : 'Nie udalo sie zmienic statusu.'
+  }
 }
 
-watch(
-  projects,
-  value => saveProjects(value),
-  { deep: true },
-)
+onMounted(loadProjectList)
 </script>
 
 <template>
@@ -186,6 +224,13 @@ watch(
         <ProjectForm :is-dark="isDark" @submit="addProject" />
       </section>
 
+      <div
+        v-if="errorMessage"
+        class="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm font-bold text-rose-700"
+      >
+        {{ errorMessage }}
+      </div>
+
       <section class="grid gap-4 lg:grid-cols-[1fr_auto]">
         <ProjectSummary
           :total="projects.length"
@@ -202,7 +247,15 @@ watch(
       </section>
 
       <section
-        v-if="filteredProjects.length === 0"
+        v-if="isLoading"
+        class="rounded-[1.5rem] border p-10 text-center sm:p-16"
+        :class="isDark ? 'border-white/10 bg-white/5 text-slate-300' : 'border-white/80 bg-white/70 text-slate-600'"
+      >
+        <p class="text-lg font-black">Ladowanie projektow...</p>
+      </section>
+
+      <section
+        v-else-if="filteredProjects.length === 0"
         class="rounded-[1.5rem] border border-dashed p-10 text-center sm:p-16"
         :class="isDark ? 'border-white/15 bg-white/5' : 'border-slate-300 bg-white/70'"
       >

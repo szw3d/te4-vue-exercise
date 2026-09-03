@@ -1,130 +1,77 @@
 # TE4 Vue Exercise
 
-TE4 Vue Exercise är en responsiv webbapplikation som fungerar som en enkel projektmanager. Applikationen gör det möjligt att skapa och organisera olika projekt, lägga till beskrivningar, följa projektens status och hantera befintliga projekt.
+Aplikacja sklada sie teraz z frontendu Vue oraz backendu Express podlaczonego do MongoDB Atlas.
 
-Projektet är utvecklat med Vue 3, TypeScript och Vite.
+## Struktura
 
-## Funktioner
-
-* Skapa nya projekt
-* Lägga till titel och beskrivning
-* Visa en lista över alla projekt
-* Ange status för varje projekt
-* Ändra status på befintliga projekt
-* Ta bort projekt
-* Spara projekt automatiskt i LocalStorage
-* Behålla projekten efter att sidan har laddats om
-* Modernt dark mode
-* Responsivt gränssnitt för olika skärmstorlekar
-
-## Projektstatus
-
-Varje projekt har en status som kan ändras under projektets gång.
-
-Exempel på statusar:
-
-* Att göra
-* Pågående
-* Slutfört
-
-Det gör det enkelt att snabbt se hur långt varje projekt har kommit.
-
-## LocalStorage
-
-Projektinformationen sparas lokalt i webbläsaren med hjälp av `LocalStorage`.
-
-Det innebär att:
-
-* Projekten finns kvar efter att sidan laddas om
-* Informationen sparas mellan besök
-* Applikationen inte behöver någon backend eller databas
-
-## Tekniker
-
-* Vue 3
-* TypeScript
-* Vite
-* HTML
-* CSS
-* LocalStorage API
-
-## Responsiv design
-
-Applikationen är byggd för att fungera på olika typer av enheter:
-
-* Dator
-* Laptop
-* Tablet
-* Mobil
-
-Layouten anpassas automatiskt efter skärmens storlek för att ge en bra användarupplevelse oavsett enhet.
-
-## Dark Mode
-
-Applikationen har ett modernt dark mode med en ren och tydlig design. Gränssnittet är anpassat för att vara lätt att använda även i mörkare miljöer.
-
-## Installation
-
-Klona repositoryt:
-
-```bash
-git clone https://github.com/szw3d/te4-vue-exercise.git
+```text
+te4-vue-exercise/
+  backend/            # Express API + Mongoose
+  te4-vue-exercise/   # Vue 3 + TypeScript + Vite + TailwindCSS
 ```
 
-Gå till projektmappen:
+## MongoDB Atlas
 
-```bash
-cd te4-vue-exercise/te4-vue-exercise
+1. Utworz cluster w MongoDB Atlas.
+2. Dodaj uzytkownika bazy w `Database Access`.
+3. W `Network Access` dodaj swoje IP albo testowo `0.0.0.0/0`.
+4. Skopiuj connection string w formacie `mongodb+srv://...`.
+5. W folderze `backend` utworz plik `.env` na podstawie `.env.example`.
+
+```env
+PORT=3000
+CLIENT_URL=http://localhost:5173,http://127.0.0.1:5173
+MONGODB_URI=mongodb+srv://USER:URL_ENCODED_PASSWORD@cluster-name.mongodb.net/te4-projects?retryWrites=true&w=majority
 ```
 
-Installera dependencies:
+Jesli haslo ma znaki specjalne, zakoduj je URL-owo. Przyklady: `#` jako `%23`, `@` jako `%40`, `%` jako `%25`, `/` jako `%2F`.
+
+## Backend
 
 ```bash
+cd backend
 npm install
-```
-
-Starta utvecklingsservern:
-
-```bash
 npm run dev
 ```
 
-Applikationen blir sedan tillgänglig på adressen som visas av Vite, vanligtvis:
+API bedzie dostepne pod:
 
 ```text
-http://localhost:5173
+http://localhost:3000/api/projects
 ```
 
-## Production Build
+Endpointy:
 
-Skapa en production build:
+```text
+GET    /api/projects
+POST   /api/projects
+PATCH  /api/projects/:id
+DELETE /api/projects/:id
+```
+
+## Frontend
 
 ```bash
+cd te4-vue-exercise
+npm install
+npm run dev
+```
+
+Frontend domyslnie laczy sie z:
+
+```text
+http://localhost:3000/api/projects
+```
+
+Jesli chcesz zmienic adres API, utworz w folderze `te4-vue-exercise` plik `.env`:
+
+```env
+VITE_API_URL=http://localhost:3000/api/projects
+```
+
+## Build
+
+```bash
+cd te4-vue-exercise
 npm run build
 ```
-
-Förhandsvisa production-versionen:
-
-```bash
-npm run preview
-```
-
-## Projektstruktur
-
-```text
-src/
-├── components/   # Vue-komponenter
-├── services/     # Applikationslogik och datahantering
-├── types/        # TypeScript-typer
-├── App.vue       # Huvudkomponent
-├── main.ts       # Applikationens entry point
-└── style.css     # Globala styles
-```
-
-## Syfte
-
-Projektet är skapat som en övning i Vue 3 och TypeScript. Syftet är att få praktisk erfarenhet av komponentbaserad utveckling, datahantering med LocalStorage, statushantering och skapandet av ett responsivt och modernt användargränssnitt.
-
-## Repository
-
-https://github.com/szw3d/te4-vue-exercise
