@@ -12,9 +12,9 @@ const emit = defineEmits<{
 }>()
 
 const statusLabels: Record<ProjectStatus, string> = {
-  planned: 'Planowany',
-  active: 'W toku',
-  done: 'Gotowy',
+  planned: 'Planerat',
+  active: 'Pågår',
+  done: 'Klart',
 }
 
 const statusClasses: Record<ProjectStatus, string> = {
@@ -66,7 +66,7 @@ function removeProject(): void {
       </h2>
 
       <p class="mt-3 line-clamp-4 text-sm leading-6" :class="isDark ? 'text-slate-400' : 'text-slate-600'">
-        {{ project.description || 'Brak opisu.' }}
+        {{ project.description || 'Ingen beskrivning.' }}
       </p>
     </div>
 
@@ -76,7 +76,7 @@ function removeProject(): void {
         :for="`status-${project.id}`"
         :class="isDark ? 'text-slate-500' : 'text-slate-400'"
       >
-        Status projektu
+        Projektstatus
       </label>
 
       <select
@@ -86,9 +86,9 @@ function removeProject(): void {
         :class="isDark ? 'border-white/10 bg-slate-900 text-white' : 'border-slate-200 bg-slate-50 text-slate-800'"
         @change="updateStatus"
       >
-        <option value="planned">Planowany</option>
-        <option value="active">W toku</option>
-        <option value="done">Gotowy</option>
+        <option value="planned">Planerat</option>
+        <option value="active">Pågår</option>
+        <option value="done">Klart</option>
       </select>
     </div>
 
@@ -104,10 +104,10 @@ function removeProject(): void {
         type="button"
         class="rounded-xl px-3 py-2 text-sm font-black transition hover:bg-rose-50 hover:text-rose-600"
         :class="isDark ? 'text-slate-400 hover:bg-rose-500/10 hover:text-rose-300' : 'text-slate-500'"
-        aria-label="Usun projekt"
+        aria-label="Ta bort projektet"
         @click="removeProject"
       >
-        Usun
+        Ta bort
       </button>
     </div>
   </article>

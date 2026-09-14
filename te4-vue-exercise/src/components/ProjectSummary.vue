@@ -23,21 +23,21 @@ const completedPercentage = computed(() => {
   >
     <div>
       <p class="text-xs font-black uppercase tracking-[0.14em]" :class="isDark ? 'text-slate-500' : 'text-slate-400'">
-        Razem
+        Totalt
       </p>
       <p class="mt-2 text-3xl font-black">{{ total }}</p>
     </div>
 
     <div>
       <p class="text-xs font-black uppercase tracking-[0.14em]" :class="isDark ? 'text-slate-500' : 'text-slate-400'">
-        Gotowe
+        Klara
       </p>
       <p class="mt-2 text-3xl font-black text-emerald-500">{{ completed }}</p>
     </div>
 
     <div>
       <p class="text-xs font-black uppercase tracking-[0.14em]" :class="isDark ? 'text-slate-500' : 'text-slate-400'">
-        Postep
+        Framsteg
       </p>
       <div class="mt-3 flex items-center gap-3">
         <div class="h-3 flex-1 overflow-hidden rounded-full" :class="isDark ? 'bg-slate-800' : 'bg-slate-100'">

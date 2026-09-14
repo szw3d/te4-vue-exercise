@@ -4,6 +4,7 @@ const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000/api/proje
 
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
   const response = await fetch(url, {
+    credentials: 'include',
     headers: {
       ...options?.headers,
     },
@@ -12,7 +13,7 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
 
   if (!response.ok) {
     const data = await response.json().catch(() => null)
-    throw new Error(data?.message ?? 'Nie udalo sie polaczyc z API.')
+    throw new Error(data?.message ?? 'Det gick inte att ansluta till API:et.')
   }
 
   if (response.status === 204) {

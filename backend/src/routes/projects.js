@@ -1,8 +1,10 @@
 import express from 'express'
 import mongoose from 'mongoose'
+import { requireAuth } from '../middleware/requireAuth.js'
 import { Project } from '../models/Project.js'
 
 export const projectsRouter = express.Router()
+projectsRouter.use(requireAuth)
 
 projectsRouter.get('/', async (_req, res, next) => {
   try {
@@ -30,7 +32,7 @@ projectsRouter.post('/', async (req, res, next) => {
 projectsRouter.patch('/:id', async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
-      return res.status(404).json({ message: 'Projekt nie istnieje.' })
+      return res.status(404).json({ message: 'Projektet finns inte.' })
     }
 
     const project = await Project.findByIdAndUpdate(
@@ -40,7 +42,7 @@ projectsRouter.patch('/:id', async (req, res, next) => {
     )
 
     if (!project) {
-      return res.status(404).json({ message: 'Projekt nie istnieje.' })
+      return res.status(404).json({ message: 'Projektet finns inte.' })
     }
 
     res.json(project)
@@ -52,13 +54,13 @@ projectsRouter.patch('/:id', async (req, res, next) => {
 projectsRouter.delete('/:id', async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
-      return res.status(404).json({ message: 'Projekt nie istnieje.' })
+      return res.status(404).json({ message: 'Projektet finns inte.' })
     }
 
     const project = await Project.findByIdAndDelete(req.params.id)
 
     if (!project) {
-      return res.status(404).json({ message: 'Projekt nie istnieje.' })
+      return res.status(404).json({ message: 'Projektet finns inte.' })
     }
 
     res.status(204).send()

@@ -20,7 +20,7 @@ const emit = defineEmits<{
       for="project-filter"
       :class="isDark ? 'text-slate-500' : 'text-slate-400'"
     >
-      Filtr
+      Filter
     </label>
 
     <select
@@ -33,10 +33,10 @@ const emit = defineEmits<{
         ($event.target as HTMLSelectElement).value as FilterValue,
       )"
     >
-      <option value="all">Wszystkie</option>
-      <option value="planned">Planowane</option>
-      <option value="active">W toku</option>
-      <option value="done">Gotowe</option>
+      <option value="all">Alla</option>
+      <option value="planned">Planerade</option>
+      <option value="active">Pågår</option>
+      <option value="done">Klart</option>
     </select>
   </div>
 </template>

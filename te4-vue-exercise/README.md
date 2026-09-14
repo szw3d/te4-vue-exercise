@@ -1,41 +1,41 @@
 # te4-vue-exercise
 
-This template should help get you started developing with Vue 3 in Vite.
+Den här mallen hjälper dig att komma igång med utveckling i Vue 3 och Vite.
 
-## Recommended IDE Setup
+## Rekommenderad IDE-konfiguration
 
 [VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
 
-## Recommended Browser Setup
+## Rekommenderad webbläsarkonfiguration
 
 - Chromium-based browsers (Chrome, Edge, Brave, etc.):
   - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
+  - [Aktivera Custom Object Formatter i Chrome DevTools](http://bit.ly/object-formatters)
 - Firefox:
   - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+  - [Aktivera Custom Object Formatter i Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
 
-## Type Support for `.vue` Imports in TS
+## Typstöd för `.vue`-importer i TypeScript
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+TypeScript kan inte hantera typinformation för `.vue`-importer som standard. Därför ersätter vi `tsc` med `vue-tsc` för typkontroll. I redigerare behöver vi [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) för att göra TypeScript-språktjänsten medveten om `.vue`-typer.
 
-## Customize configuration
+## Anpassa konfigurationen
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+Se [Vites konfigurationsreferens](https://vite.dev/config/).
 
-## Project Setup
+## Projektkonfiguration
 
 ```sh
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### Kompilera och ladda om automatiskt under utveckling
 
 ```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+### Typkontroll, kompilering och minifiering för produktion
 
 ```sh
 npm run build

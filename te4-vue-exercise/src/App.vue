@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import AuthPanel from './components/AuthPanel.vue'
 import type { NewProject, Project, ProjectStatus } from './types/Project'
+import type { AuthUser } from './types/Auth'
 import ProjectForm from './components/ProjectForm.vue'
 import ProjectCard from './components/ProjectCard.vue'
 import ProjectFilter from './components/ProjectFilter.vue'
 import ProjectSummary from './components/ProjectSummary.vue'
+import TwoFactorSetup from './components/TwoFactorSetup.vue'
+import { getCurrentUser, logout } from './services/authApi'
 import {
   createProject,
   deleteProject,
@@ -17,15 +21,16 @@ type ThemeMode = 'light' | 'dark'
 type BackgroundMode = 'clean' | 'aurora' | 'sunset'
 
 const projects = ref<Project[]>([])
+const user = ref<AuthUser | null>(null)
 const selectedFilter = ref<FilterValue>('all')
 const themeMode = ref<ThemeMode>('light')
 const backgroundMode = ref<BackgroundMode>('aurora')
 const isLoading = ref(true)
 const errorMessage = ref('')
 const backgroundOptions: { value: BackgroundMode; label: string }[] = [
-  { value: 'clean', label: 'Clean' },
+  { value: 'clean', label: 'Rent' },
   { value: 'aurora', label: 'Aurora' },
-  { value: 'sunset', label: 'Sunset' },
+  { value: 'sunset', label: 'Solnedgång' },
 ]
 
 const isDark = computed(() => themeMode.value === 'dark')
@@ -73,7 +78,7 @@ async function loadProjectList(): Promise<void> {
   try {
     projects.value = await getProjects()
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : 'Nie udalo sie pobrac projektow.'
+    errorMessage.value = error instanceof Error ? error.message : 'Det gick inte att hämta projekten.'
   } finally {
     isLoading.value = false
   }
@@ -86,12 +91,12 @@ async function addProject(input: NewProject): Promise<void> {
     const project = await createProject(input)
     projects.value = [project, ...projects.value]
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : 'Nie udalo sie dodac projektu.'
+    errorMessage.value = error instanceof Error ? error.message : 'Det gick inte att lägga till projektet.'
   }
 }
 
 async function removeProject(id: string): Promise<void> {
-  const confirmed = window.confirm('Czy na pewno usunac projekt?')
+  const confirmed = window.confirm('Vill du verkligen ta bort projektet?')
   if (!confirmed) return
 
   errorMessage.value = ''
@@ -100,7 +105,7 @@ async function removeProject(id: string): Promise<void> {
     await deleteProject(id)
     projects.value = projects.value.filter(project => project.id !== id)
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : 'Nie udalo sie usunac projektu.'
+    errorMessage.value = error instanceof Error ? error.message : 'Det gick inte att ta bort projektet.'
   }
 }
 
@@ -119,15 +124,41 @@ async function updateStatus(id: string, status: ProjectStatus): Promise<void> {
     )
   } catch (error) {
     projects.value = previousProjects
-    errorMessage.value = error instanceof Error ? error.message : 'Nie udalo sie zmienic statusu.'
+    errorMessage.value = error instanceof Error ? error.message : 'Det gick inte att ändra statusen.'
   }
 }
 
-onMounted(loadProjectList)
+async function handleAuthenticated(authenticatedUser: AuthUser): Promise<void> {
+  user.value = authenticatedUser
+  await loadProjectList()
+}
+
+async function handleLogout(): Promise<void> {
+  await logout()
+  user.value = null
+  projects.value = []
+}
+
+function handleTwoFactorEnabled(updatedUser: AuthUser): void {
+  user.value = updatedUser
+}
+
+onMounted(async () => {
+  try {
+    user.value = await getCurrentUser()
+    if (user.value) await loadProjectList()
+  } catch (error) {
+    errorMessage.value = error instanceof Error ? error.message : 'Det gick inte att kontrollera sessionen.'
+  } finally {
+    if (!user.value) isLoading.value = false
+  }
+})
 </script>
 
 <template>
-  <main :class="pageClasses">
+  <AuthPanel v-if="!user" :is-dark="isDark" @authenticated="handleAuthenticated" />
+
+  <main v-else :class="pageClasses">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 pt-8 sm:pt-12">
       <header
         class="grid gap-6 rounded-[2rem] border p-6 sm:p-8 lg:grid-cols-[1fr_auto]"
@@ -138,28 +169,39 @@ onMounted(loadProjectList)
             class="mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-[0.18em]"
             :class="isDark ? 'border-white/10 bg-white/10 text-teal-200' : 'border-teal-200 bg-teal-50 text-teal-700'"
           >
-            Project board
+            Projektöversikt
           </span>
 
           <h1 class="text-4xl font-black leading-tight tracking-tight sm:text-6xl">
-            Panel projektow
+            Projektpanel
           </h1>
 
           <p
             class="mt-4 max-w-2xl text-base leading-7 sm:text-lg"
             :class="isDark ? 'text-slate-300' : 'text-slate-600'"
           >
-            Zarzadzaj lista, filtruj statusy i szybko zmieniaj wyglad aplikacji.
+            Hantera din lista, filtrera efter status och ändra snabbt appens utseende.
           </p>
+          <div class="mt-6 flex flex-wrap items-center gap-3 text-sm">
+            <span :class="isDark ? 'text-slate-300' : 'text-slate-600'">{{ user.email }}</span>
+            <button
+              type="button"
+              class="rounded-xl border px-3 py-2 font-bold transition hover:border-teal-400 hover:text-teal-500"
+              :class="isDark ? 'border-white/10 text-slate-300' : 'border-slate-200 text-slate-600'"
+              @click="handleLogout"
+            >
+              Logga ut
+            </button>
+          </div>
         </div>
 
         <aside
           class="grid min-w-0 gap-4 rounded-2xl border p-4 sm:min-w-80"
           :class="isDark ? 'border-white/10 bg-slate-950/35' : 'border-slate-200 bg-white/75'"
-          aria-label="Ustawienia wygladu"
+          aria-label="Utseendeinställningar"
         >
           <div>
-            <p class="text-sm font-bold">Motyw</p>
+            <p class="text-sm font-bold">Tema</p>
             <div
               class="mt-3 grid grid-cols-2 rounded-xl p-1"
               :class="isDark ? 'bg-slate-950/70' : 'bg-slate-100'"
@@ -170,7 +212,7 @@ onMounted(loadProjectList)
                 :class="themeMode === 'light' ? 'bg-white text-slate-950 shadow-sm' : 'text-slate-400 hover:text-slate-100'"
                 @click="themeMode = 'light'"
               >
-                Jasny
+                Ljust
               </button>
               <button
                 type="button"
@@ -178,13 +220,13 @@ onMounted(loadProjectList)
                 :class="themeMode === 'dark' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'"
                 @click="themeMode = 'dark'"
               >
-                Ciemny
+                Mörkt
               </button>
             </div>
           </div>
 
           <div>
-            <p class="text-sm font-bold">Tlo</p>
+            <p class="text-sm font-bold">Bakgrund</p>
             <div class="mt-3 grid grid-cols-3 gap-2">
               <button
                 v-for="option in backgroundOptions"
@@ -205,19 +247,25 @@ onMounted(loadProjectList)
         </aside>
       </header>
 
+      <TwoFactorSetup
+        :user="user"
+        :is-dark="isDark"
+        @enabled="handleTwoFactorEnabled"
+      />
+
       <section class="rounded-[1.5rem] border p-5 sm:p-6" :class="panelClass">
         <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 class="text-xl font-black">Nowy projekt</h2>
+            <h2 class="text-xl font-black">Nytt projekt</h2>
             <p class="text-sm" :class="isDark ? 'text-slate-400' : 'text-slate-500'">
-              Dodaj zadanie do tablicy i wybierz jego pierwszy status.
+              Lägg till en uppgift i översikten och välj dess första status.
             </p>
           </div>
           <span
             class="w-fit rounded-full px-3 py-1 text-xs font-bold"
             :class="isDark ? 'bg-white/10 text-slate-300' : 'bg-slate-100 text-slate-600'"
           >
-            {{ projects.length }} w bazie
+            {{ projects.length }} i databasen
           </span>
         </div>
 
@@ -251,7 +299,7 @@ onMounted(loadProjectList)
         class="rounded-[1.5rem] border p-10 text-center sm:p-16"
         :class="isDark ? 'border-white/10 bg-white/5 text-slate-300' : 'border-white/80 bg-white/70 text-slate-600'"
       >
-        <p class="text-lg font-black">Ladowanie projektow...</p>
+        <p class="text-lg font-black">Laddar projekt...</p>
       </section>
 
       <section
@@ -262,9 +310,9 @@ onMounted(loadProjectList)
         <p class="text-5xl font-black" :class="isDark ? 'text-teal-200' : 'text-teal-600'">
           0
         </p>
-        <h2 class="mt-3 text-2xl font-black">Brak projektow</h2>
+        <h2 class="mt-3 text-2xl font-black">Inga projekt</h2>
         <p class="mx-auto mt-2 max-w-md" :class="isDark ? 'text-slate-400' : 'text-slate-500'">
-          Nie znaleziono projektow dla wybranego filtra.
+          Inga projekt hittades för det valda filtret.
         </p>
         <button
           v-if="selectedFilter !== 'all'"
@@ -272,14 +320,14 @@ onMounted(loadProjectList)
           class="mt-6 rounded-xl bg-teal-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-teal-500/20 transition hover:bg-teal-400"
           @click="selectedFilter = 'all'"
         >
-          Pokaz wszystkie
+          Visa alla
         </button>
       </section>
 
       <section
         v-else
         class="grid gap-5 pb-8 md:grid-cols-2 xl:grid-cols-3"
-        aria-label="Lista projektow"
+        aria-label="Projektlista"
       >
         <ProjectCard
           v-for="project in filteredProjects"

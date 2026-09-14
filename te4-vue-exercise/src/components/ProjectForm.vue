@@ -19,7 +19,7 @@ function submitForm(): void {
   const cleanTitle = title.value.trim()
 
   if (cleanTitle.length < 3) {
-    errorMessage.value = 'Tytul musi miec minimum trzy znaki.'
+    errorMessage.value = 'Titeln måste innehålla minst tre tecken.'
     return
   }
 
@@ -44,7 +44,7 @@ function clearError(): void {
   <form class="grid gap-4 lg:grid-cols-[1fr_1.3fr_220px_auto]" @submit.prevent="submitForm">
     <div>
       <label class="mb-2 block text-xs font-black uppercase tracking-[0.14em]" for="title">
-        Tytul
+        Titel
       </label>
       <input
         id="title"
@@ -52,20 +52,20 @@ function clearError(): void {
         class="h-12 w-full rounded-xl border px-4 text-sm outline-none transition focus:border-teal-400 focus:ring-4 focus:ring-teal-400/15"
         :class="isDark ? 'border-white/10 bg-slate-950/60 text-white placeholder:text-slate-500' : 'border-slate-200 bg-white text-slate-950 placeholder:text-slate-400'"
         type="text"
-        placeholder="np. Portfolio Vue"
+        placeholder="t.ex. Vue-portfölj"
       />
     </div>
 
     <div>
       <label class="mb-2 block text-xs font-black uppercase tracking-[0.14em]" for="description">
-        Opis
+        Beskrivning
       </label>
       <textarea
         id="description"
         v-model="description"
         class="min-h-12 w-full resize-none rounded-xl border px-4 py-3 text-sm outline-none transition focus:border-teal-400 focus:ring-4 focus:ring-teal-400/15"
         :class="isDark ? 'border-white/10 bg-slate-950/60 text-white placeholder:text-slate-500' : 'border-slate-200 bg-white text-slate-950 placeholder:text-slate-400'"
-        placeholder="Krotki opis projektu"
+        placeholder="Kort beskrivning av projektet"
       ></textarea>
     </div>
 
@@ -79,9 +79,9 @@ function clearError(): void {
         class="h-12 w-full rounded-xl border px-4 text-sm font-bold outline-none transition focus:border-teal-400 focus:ring-4 focus:ring-teal-400/15"
         :class="isDark ? 'border-white/10 bg-slate-950/60 text-white' : 'border-slate-200 bg-white text-slate-950'"
       >
-        <option value="planned">Planowany</option>
-        <option value="active">W toku</option>
-        <option value="done">Gotowy</option>
+        <option value="planned">Planerat</option>
+        <option value="active">Pågår</option>
+        <option value="done">Klart</option>
       </select>
     </div>
 
@@ -90,7 +90,7 @@ function clearError(): void {
         type="submit"
         class="h-12 w-full rounded-xl bg-teal-500 px-5 text-sm font-black text-white shadow-lg shadow-teal-500/25 transition hover:-translate-y-0.5 hover:bg-teal-400 lg:w-auto"
       >
-        Dodaj
+        Lägg till
       </button>
     </div>
 
@@ -104,7 +104,7 @@ function clearError(): void {
       <button
         type="button"
         class="grid size-8 place-items-center rounded-lg text-lg font-bold transition hover:bg-rose-100"
-        aria-label="Zamknij blad"
+        aria-label="Stäng felmeddelandet"
         @click="clearError"
       >
         x
